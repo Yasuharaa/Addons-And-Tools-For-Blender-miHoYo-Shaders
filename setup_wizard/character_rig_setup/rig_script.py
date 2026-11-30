@@ -400,24 +400,24 @@ def rig_character(
         if bone.name in abadidea:
             bone.name = abadidea[bone.name]
     
-    # Fix finger rolls - Thanks Poke!
-    if not kachina:
-        how_not = ['f_index.01.L', 'f_index.02.L', 'f_index.03.L']
-        hahaha = ['f_middle.01.L', 'f_middle.02.L', 'f_middle.03.L']
-        to_name = ['f_ring.01.L', 'f_ring.02.L', 'f_ring.03.L']
-        things_efficiently = ['f_pinky.01.L', 'f_pinky.02.L', 'f_pinky.03.L']
+    # # Fix finger rolls - Thanks Poke!
+    # if not kachina:
+    #     how_not = ['f_index.01.L', 'f_index.02.L', 'f_index.03.L']
+    #     hahaha = ['f_middle.01.L', 'f_middle.02.L', 'f_middle.03.L']
+    #     to_name = ['f_ring.01.L', 'f_ring.02.L', 'f_ring.03.L']
+    #     things_efficiently = ['f_pinky.01.L', 'f_pinky.02.L', 'f_pinky.03.L']
 
-        for bone in how_not:
-            armature.edit_bones[bone].roll -= .1197
+    #     for bone in how_not:
+    #         armature.edit_bones[bone].roll -= .1197
             
-        for bone in hahaha:
-            armature.edit_bones[bone].roll -= .04
+    #     for bone in hahaha:
+    #         armature.edit_bones[bone].roll -= .04
             
-        for bone in to_name:
-            armature.edit_bones[bone].roll += .1297
+    #     for bone in to_name:
+    #         armature.edit_bones[bone].roll += .1297
             
-        for bone in things_efficiently:
-            armature.edit_bones[bone].roll += .338
+    #     for bone in things_efficiently:
+    #         armature.edit_bones[bone].roll += .338
     
     #Aw shit here we go again.  This second loop is for making it possible to symmetrize pose bones properly.
     for bone in bones_list:
@@ -433,31 +433,31 @@ def rig_character(
 
     
     
-    # Fixes the thumb scale rotating inward on x instead of z
-    if not kachina:
-        armature.edit_bones["thumb.01.L"].roll += 3.14 / 4
-        armature.edit_bones["thumb.02.L"].roll += 3.14 / 4
-        armature.edit_bones["thumb.03.L"].roll += 3.14 / 4     
-        armature.edit_bones["thumb.01.R"].roll -= 3.14 / 4
-        armature.edit_bones["thumb.02.R"].roll -= 3.14 / 4
-        armature.edit_bones["thumb.03.R"].roll -= 3.14 / 4 
+    # # Fixes the thumb scale rotating inward on x instead of z
+    # if not kachina:
+    #     armature.edit_bones["thumb.01.L"].roll += 3.14 / 4
+    #     armature.edit_bones["thumb.02.L"].roll += 3.14 / 4
+    #     armature.edit_bones["thumb.03.L"].roll += 3.14 / 4     
+    #     armature.edit_bones["thumb.01.R"].roll -= 3.14 / 4
+    #     armature.edit_bones["thumb.02.R"].roll -= 3.14 / 4
+    #     armature.edit_bones["thumb.03.R"].roll -= 3.14 / 4 
 
                                     
                                                                                                                                 
-    for bone in armature.edit_bones:
-        if "thumb" in bone.name or "index" in bone.name or "middle" in bone.name or "ring" in bone.name or "pinky" in bone.name:
-            if ".L" in bone.name:
-                armature.edit_bones[bone.name].roll -= 1.571 
-            else:
-                armature.edit_bones[bone.name].roll += 1.571 
-        ## Not sure why this bone exist but it's gotta go lmao                                                      
-        if bone.name == "Bip001": 
-            for childbone in bone.children:
-                if childbone.name != "spine":
-                    armature.edit_bones[childbone.name].parent = armature.edit_bones['spine'] 
-            armature.edit_bones.remove(bone)
-        elif ".L" not in bone.name and ".R" not in bone.name:
-            armature.edit_bones[bone.name].roll = 0
+    # for bone in armature.edit_bones:
+    #     if "thumb" in bone.name or "index" in bone.name or "middle" in bone.name or "ring" in bone.name or "pinky" in bone.name:
+    #         if ".L" in bone.name:
+    #             armature.edit_bones[bone.name].roll -= 1.571 
+    #         else:
+    #             armature.edit_bones[bone.name].roll += 1.571 
+    #     ## Not sure why this bone exist but it's gotta go lmao                                                      
+    #     if bone.name == "Bip001": 
+    #         for childbone in bone.children:
+    #             if childbone.name != "spine":
+    #                 armature.edit_bones[childbone.name].parent = armature.edit_bones['spine'] 
+    #         armature.edit_bones.remove(bone)
+    #     elif ".L" not in bone.name and ".R" not in bone.name:
+    #         armature.edit_bones[bone.name].roll = 0
 
             
     ## Fixes the weirdass pelvis/spine bone.  Sets the spine's head and tail X to 0.  
