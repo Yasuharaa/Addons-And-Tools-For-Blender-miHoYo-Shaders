@@ -3657,7 +3657,7 @@ def rig_character(
     def loop_place_physics():
 
         # This list contains every bone that we should simply not handle as part of physics.
-        ignore_list = [ 
+        ignore_list = [
             "+UpperArmTwistA02.L",
             "+UpperArmTwistA01.L",
             "+UpperArmTwistA01.R",
@@ -3721,10 +3721,18 @@ def rig_character(
             "+FlycloakRootB CB A01", #for wings glider (unused)
         ]
 
+        # ZZZ Rigs
+        # Physics bones start with "Ctr_" or "Skn_". Any of those whose name contains
+        # one of these substrings is a body/face deform bone and is left untouched.
+        zzz_prefixes = ("Ctr_", "Skn_")
+        zzz_exclude_list = ["Eye", "Mouth", "Thigh", "Claw", "Wpn", "Tongue", "Teeth", "Highlight",
+                "ForeArm", "Twist", "Clavicle", "UpArm", "Elbow", "Finesse", "Pelvis", "Knee",
+                "Calf", "Foot", "RouTui"]
+
         #HSR Rigs
         # Separates bones into their respective collections/layers
         clothes_list = ["Ribbon", "Sleeve", "Strap", "Skirt", "Button", "Belt", "Cloth", "Earring",
-                "Cuff", "Flower", "Part", "Headwear", "Cloak", "Shoelace", "Hat", "Butterfly", "Butt", 
+                "Cuff", "Flower", "Part", "Headwear", "Cloak", "Shoelace", "Hat", "Butterfly", "Butt",
                 "Cape", "Apron", "Glove", "Scarf", "Jacket", "Coat", "Armband", "Accessory", "Tie", "Garter",
                 "Sheeve", "Leaf"]
         hair_list = ["Hair", "Eardrop", "Bang"]
@@ -3742,8 +3750,8 @@ def rig_character(
 
         if is_version_4:
             armature = bpy.context.object.data
-            collections = armature.collections        
-            
+            collections = armature.collections
+
             for bone in armature.bones:
                 # The gods of the universe have blessed us with every physics bone starting with "+". We just do some extra filtering and we got what we need.
                 if bone.name.startswith("+") and "hair" in bone.name.lower():
@@ -3755,12 +3763,14 @@ def rig_character(
                 elif bone.name.startswith("Bone_") and bone.name not in ignore_list:
                     bone_to_layer(bone.name, 20, "Physics") #genshin 7.0
 
-                elif bone.name.startswith("Skn_") and bone.name not in ignore_list:
-                    bone_to_layer(bone.name, 20, "Physics") #zzz
+                elif bone.name.startswith(zzz_prefixes) and bone.name not in ignore_list:
+                    # zzz: excluded deform bones are consumed here and skipped
+                    if not any(x in bone.name for x in zzz_exclude_list):
+                        bone_to_layer(bone.name, 20, "Physics") #zzz
 
                 elif bone.name.startswith("Sp_") and bone.name not in ignore_list:
                     bone_to_layer(bone.name, 20, "Physics") #umamusume
-                
+
                 elif bone.name.startswith("Bn_") and bone.name not in ignore_list:
                     bone_to_layer(bone.name, 20, "Physics") #forgot, other games
 
@@ -3786,8 +3796,174 @@ def rig_character(
                 elif bone.name.startswith("Bone_") and bone.name not in ignore_list:
                     bone_to_layer(bone.name, 20, "Physics") #genshin 7.0
 
-                elif bone.name.startswith("Skn_") and bone.name not in ignore_list:
-                    bone_to_layer(bone.name, 20, "Physics") #zzz
+                elif bone.name.startswith(zzz_prefixes) and bone.name not in ignore_list:
+                    # zzz: excluded deform bones are consumed here and skipped
+                    if not any(x in bone.name for x in zzz_exclude_list):
+                        bone_to_layer(bone.name, 20, "Physics") #zzz
+
+                elif bone.name.startswith("Sp_") and bone.name not in ignore_list:
+                    bone_to_layer(bone.name, 20, "Physics") #umamusume
+
+                elif bone.name.startswith("Bn_") and bone.name not in ignore_list:
+                    bone_to_layer(bone.name, 20, "Physics") #forgot, other games
+
+                elif (bone.name.startswith(("+", "Hair")) or "JNT" in bone.name) \
+                    and stripped.startswith(hair_prefixes):
+                    bone_to_layer(bone.name, 20, "Physics") #HSR Rigs
+
+                elif (bone.name.startswith("+") or "JNT" in bone.name) \
+                    and stripped.startswith(clothes_prefixes):
+                    bone_to_layer(bone.name, 22, "Clothes") #HSR Rigs
+
+                elif bone.name in ignore_list:
+                    bone_to_layer(bone.name, 25, "Other")
+
+    def loop_place_physics():
+
+        # This list contains every bone that we should simply not handle as part of physics.
+        ignore_list = [
+            "+UpperArmTwistA02.L",
+            "+UpperArmTwistA01.L",
+            "+UpperArmTwistA01.R",
+            "+UpperArmTwistA02.R",
+            "eye.R",
+            "eye.L",
+            "+ToothBone D A01",
+            "+ToothBone U A01",
+            "+ToothBone A A01",
+            "+EyeBone L A01",
+            "+EyeBoneA02.L",
+            "+EyeBone R A01",
+            "+EyeBoneA02.R",
+            "+EyeBone R A01.001",
+            "+EyeBone L A01.001",
+            "+PelvisTwist CF A01",
+            "+ForeArmTwistSA01.R",
+            "+ForeArmTwistSA01.L",
+            "+ShoulderSA01.L",
+            "+ShoulderSA01.R",
+            "+ElbowSA01.R",
+            "+ElbowSA01.L",
+            "+KneeFA01.R",
+            "+KneeFA01.L",
+            "+SkirtAllF CF A01",
+            "+ForearmTwistSA01.R",
+            "+ForearmTwistSA01.L",
+            "+ThighTwistSA01.R",
+            "+ThighTwistSA01.L",
+            "Bone_ShoulderA01_R",
+            "Bone_ShoulderA01_L",
+            "Bone_ElbowA01_R",
+            "Bone_ElbowA01_L",
+            "Bone_KneeA01_R",
+            "Bone_KneeA01_L",
+            "Bone_ForearmTwistA01_R",
+            "Bone_ForearmTwistA01_L",
+            "Bone_ForearmTwist01_L", #aino
+            "Bone_ForearmTwist01_R",
+            "Bone_PelvisTwist01_M",
+            "Bone_Neck01_M",
+            "Bone_Spine1Twist01_M",
+            "Bone_SpineTwist01_M",
+            "Bone_SpineTwist02_M",
+            "Bone_SpineA01_M",
+            "Bone_TwistCalf01_L",
+            "Bone_TwistCalf01_R",
+            "Bone_Twist_Neck01_M",
+            "Bone_NeckA01_M",
+            "Bone_Spine01_M",
+            "Bone_ElbowA02_R",
+            "Bone_ElbowA02_L",
+            "Bone_Knee01_L", #aino
+            "Bone_Knee01_R",
+            "Bone_KneeA02_L", #7.0
+            "Bone_KneeA02_R",
+            "Bone_ThighTwist01_L", #ineffa
+            "Bone_ThighTwist01_R",
+            "+UpThighTwistSA01.L", #danica 7.1
+            "+UpThighTwistSA01.R",
+            "+FlycloakRootB CB A01", #for wings glider (unused)
+        ]
+
+        # ZZZ Rigs
+        # Physics bones start with "Ctr_" or "Skn_". Any of those whose name contains
+        # one of these substrings is a body/face deform bone and is left untouched.
+        zzz_prefixes = ("Ctr_", "Skn_")
+        zzz_exclude_list = ["Eye", "Mouth", "Thigh", "Claw", "Wpn", "Tongue", "Teeth", "Highlight",
+                "ForeArm", "Twist", "Clavicle", "UpArm", "Elbow", "Finesse", "Pelvis", "Knee",
+                "Calf", "Foot", "RouTui"]
+
+        #HSR Rigs
+        # Separates bones into their respective collections/layers
+        clothes_list = ["Ribbon", "Sleeve", "Strap", "Skirt", "Button", "Belt", "Cloth", "Earring",
+                "Cuff", "Flower", "Part", "Headwear", "Cloak", "Shoelace", "Hat", "Butterfly", "Butt",
+                "Cape", "Apron", "Glove", "Scarf", "Jacket", "Coat", "Armband", "Accessory", "Tie", "Garter",
+                "Sheeve", "Leaf"]
+        hair_list = ["Hair", "Eardrop", "Bang"]
+        # weird face bones
+        face_list = ["mouth", "orbit", "lip", "eye", "socket", "brow", "nose", "chhek", "jaw", "tongue"]
+        facebn_list = ["mouth", "orbit", "lip", "eye", "socket", "brow", "nose", "chhek", "jaw", "tongue"]
+        weapon_list = ["Weapon", "Bow", "Sword"]
+        weird_list = ["JNT"]
+        clothes_prefixes = tuple(clothes_list)
+        hair_prefixes = tuple(hair_list)
+        face_prefixes = tuple(face_list)
+        facebn_prefixes = tuple(facebn_list)
+        weapon_prefixes = tuple(weapon_list)
+        weird_prefixes = tuple(weird_list)
+
+        if is_version_4:
+            armature = bpy.context.object.data
+            collections = armature.collections
+
+            for bone in armature.bones:
+                # The gods of the universe have blessed us with every physics bone starting with "+". We just do some extra filtering and we got what we need.
+                if bone.name.startswith("+") and "hair" in bone.name.lower():
+                    bone_to_layer(bone.name, 20, "Physics")
+
+                elif bone.name[0] == "+" and bone.name not in ignore_list:
+                    bone_to_layer(bone.name, 22,"Clothes")
+
+                elif bone.name.startswith("Bone_") and bone.name not in ignore_list:
+                    bone_to_layer(bone.name, 20, "Physics") #genshin 7.0
+
+                elif bone.name.startswith(zzz_prefixes) and bone.name not in ignore_list:
+                    # zzz: excluded deform bones are consumed here and skipped
+                    if not any(x in bone.name for x in zzz_exclude_list):
+                        bone_to_layer(bone.name, 20, "Physics") #zzz
+
+                elif bone.name.startswith("Sp_") and bone.name not in ignore_list:
+                    bone_to_layer(bone.name, 20, "Physics") #umamusume
+
+                elif bone.name.startswith("Bn_") and bone.name not in ignore_list:
+                    bone_to_layer(bone.name, 20, "Physics") #forgot, other games
+
+                elif (bone.name.startswith(("+", "Hair")) or "JNT" in bone.name) \
+                    and bone.name.startswith(hair_prefixes):
+                    bone_to_layer(bone.name, 20, "Physics") #HSR Rigs
+
+                elif (bone.name.startswith("+") or "JNT" in bone.name) \
+                    and bone.name.startswith(clothes_prefixes):
+                    bone_to_layer(bone.name, 22, "Clothes") #HSR Rigs
+
+                elif bone.name in ignore_list:
+                    bone_to_layer(bone.name, 25, "Other")
+
+        else:
+            for bone in bpy.context.active_object.pose.bones:
+                if bone.name.startswith("+") and "hair" in bone.name.lower():
+                    bone_to_layer(bone.name, 20, "Physics")
+
+                elif bone.name[0] == "+" and bone.name not in ignore_list:
+                    bone_to_layer(bone.name, 22,"Clothes")
+
+                elif bone.name.startswith("Bone_") and bone.name not in ignore_list:
+                    bone_to_layer(bone.name, 20, "Physics") #genshin 7.0
+
+                elif bone.name.startswith(zzz_prefixes) and bone.name not in ignore_list:
+                    # zzz: excluded deform bones are consumed here and skipped
+                    if not any(x in bone.name for x in zzz_exclude_list):
+                        bone_to_layer(bone.name, 20, "Physics") #zzz
 
                 elif bone.name.startswith("Sp_") and bone.name not in ignore_list:
                     bone_to_layer(bone.name, 20, "Physics") #umamusume
